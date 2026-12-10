@@ -98,3 +98,23 @@ x:["Xalqaro valyuta jamğarmasi soliq ma’murçiligida tavakkalçilikka asoslan
 t:["PF-175: taşabbus tarzidagi audit eksperimenti","УП-175: эксперимент с инициативным аудитом","PF-175: voluntary audit experiment"],
 x:["2027–2028-yillarda örta va yirik biznes auditorlik taşkiloti orqali taşabbus tarzida auditdan ötişi mumkin. Bu davrda soliq auditi ötkazilmaydi, 30 kunda tuzatilgan xatolar uçun jarima qöllanmaydi.","В 2027–2028 годах средний и крупный бизнес сможет пройти инициативный аудит с участием аудиторской организации. Налоговый аудит за это время не проводится, исправленные за 30 дней ошибки не штрафуются.","In 2027–2028 medium and large businesses may opt for an audit by an audit firm. No tax audit is held for that period, and errors fixed within 30 days carry no fines."]}
 ];
+// Taqdimotlar: har bir slayd — sarlavha (t) va bandlar (p).
+const SLIDES=[
+{t:["Daromad soliği va ijtimoiy soliq","Налог на доходы и социальный налог","Personal income tax and social tax"],s:[
+{t:["Ikki xil soliq","Два разных налога","Two different taxes"],p:[
+["Jismoniy şaxslardan olinadigan daromad soliği xodim daromadidan uşlab qolinadi.","Налог на доходы физических лиц удерживается из дохода работника.","Personal income tax is withheld from the employee’s income."],
+["Ijtimoiy soliqni iş beruvçi öz mablağidan, iş haqi fondidan tölaydi.","Социальный налог работодатель платит из своих средств с фонда оплаты труда.","Social tax is paid by the employer on the payroll from its own funds."]]},
+{t:["Stavkalar","Ставки","Rates"],p:[
+["Daromad soliği — 12%.","Налог на доходы — 12%.","Personal income tax: 12%."],
+["Ijtimoiy soliq — 12%, byudjet taşkilotlari uçun 25%.","Социальный налог — 12%, для бюджетных организаций — 25%.","Social tax: 12%, and 25% for budget organisations."],
+["Ayrim toifalar uçun imtiyoz va boşqa stavkalar bor: amaliy hisobda Soliq kodeksini tekşiring.","Для отдельных категорий есть льготы и другие ставки: при расчёте сверяйтесь с Налоговым кодексом.","Some categories have reliefs or other rates, so check the Tax Code for real calculations."]]},
+{t:["Hisoblaş misoli","Пример расчёта","Worked example"],p:[
+["Hisoblangan oylik: 10 000 000 söm (imtiyozsiz, byudjetdan taşqari korxona).","Начисленная зарплата: 10 000 000 сумов (без льгот, не бюджетная организация).","Gross monthly salary: 10,000,000 soum (no reliefs, non-budget employer)."],
+["Daromad soliği: 1 200 000 söm; qölga tegadigani: 8 800 000 söm.","Налог на доходы: 1 200 000 сумов; на руки: 8 800 000 сумов.","Income tax: 1,200,000 soum; take-home pay: 8,800,000 soum."],
+["Ijtimoiy soliq: 1 200 000 söm; iş beruvçining jami xarajati: 11 200 000 söm.","Социальный налог: 1 200 000 сумов; расходы работодателя всего: 11 200 000 сумов.","Social tax: 1,200,000 soum; total cost to the employer: 11,200,000 soum."]]},
+{t:["Tekşiruvda nimaga qaraladi","На что смотрят при проверке","What an inspection looks at"],p:[
+["Hisoblangan iş haqi, hisobot va bank tölovlari bir-biriga mosmi.","Сходятся ли начисленная зарплата, отчётность и банковские платежи.","Whether payroll accruals, returns and bank payments match."],
+["Rasmiylaştirilmagan xodimlar va naqd tölovlar belgilari.","Признаки неоформленных работников и наличных выплат.","Signs of unregistered workers and cash payments."],
+["Imtiyozlar hujjat bilan tasdiqlanganmi.","Подтверждены ли льготы документами.","Whether reliefs are supported by documents."]]}
+]}
+];

@@ -4,6 +4,7 @@ lead:["Mavzularni örganing, keyslarni yeçing, özingizni sinang va suhbatga ta
 topics:["Mavzular","Темы","Topics"],cases:["Keyslar","Кейсы","Cases"],tests:["Testlar","Тесты","Tests"],qa:["Suhbat savollari","Вопросы собеседования","Interview questions"],
 art:["Modda","Статья","Art."],solution:["Yeçimni köriş","Показать решение","Show solution"],answer:["Namunaviy javob","Примерный ответ","Model answer"],
 news:["Yangiliklar","Новости","News"],source:["Manba","Источник","Source"],
+slides:["Taqdimotlar","Презентации","Presentations"],audit:["Soliq auditi tartibi","Порядок налогового аудита","How a tax audit works"],prev:["Oldingi","Назад","Previous"],next:["Keyingi","Далее","Next"],
 studied:["Örgandim","Изучено","Studied"],check:["Natijani tekşiriş","Проверить результат","Check result"],again:["Qaytadan","Заново","Restart"],
 score:["Natija","Результат","Score"],left:["Javobsiz savollar","Вопросов без ответа","Unanswered"],search:["Mavzularni qidiriş","Поиск по темам","Search topics"],
 note:["Soliq kodeksining lex.uz saytidagi 2026-yil avgust holati asosida. Qonunçilik özgarib turadi: amaliy işda rasmiy matnni tekşiring. Keyslardagi raqam va sanalar örganiş uçun tuzilgan.","По редакции Налогового кодекса на lex.uz (август 2026 г.). Законодательство меняется: в работе сверяйтесь с официальным текстом. Цифры и даты в кейсах учебные.","Based on the Tax Code as published on lex.uz (August 2026). The law changes, so check the official text before relying on it. Figures and dates in the cases are for practice."]
@@ -37,13 +38,17 @@ function render(){
   document.title=T(UI.title);
   el("title").textContent=T(UI.title);el("lead").textContent=T(UI.lead);el("note").textContent=T(UI.note);
   el("langs").innerHTML=LANGS.map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
-  el("tabs").innerHTML=["topics","cases","tests","qa","news"].map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${T(UI[k])}</button>`).join("");
-  el("main").innerHTML={topics,cases,tests,qa,news}[tab]();
+  el("tabs").innerHTML=["topics","slides","cases","tests","qa","news"].map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${T(UI[k])}</button>`).join("");
+  el("main").innerHTML={topics,slides,cases,tests,qa,news}[tab]();
   if(tab==="topics"){const s=el("search");s.oninput=()=>{query=s.value;el("list").innerHTML=topicList()}}
 }
 function topics(){return `<div class="bar"><input id="search" type="search" placeholder="${T(UI.search)}" value="${esc(query)}"><span>${done.length}/${TOPICS.length}</span></div><div id="list">${topicList()}</div>`}
 function topicList(){const q=query.toLowerCase();return TOPICS.map((x,i)=>{const body=x.p.map(T);if(q&&!(T(x.t)+body.join(" ")).toLowerCase().includes(q))return "";
   return `<article><header><h2>${T(x.t)}</h2><span class="art">${T(UI.art)} ${x.a}</span></header><ul>${body.map(p=>`<li>${p}</li>`).join("")}</ul><label><input type="checkbox" data-done="${i}" ${done.includes(i)?"checked":""}> ${T(UI.studied)}</label></article>`}).join("")}
+const at=[];
+const decks=()=>[...SLIDES,{t:UI.audit,s:TOPICS}];
+function slides(){return decks().map((d,i)=>{const n=at[i]||0,x=d.s[n];
+  return `<article><h2>${T(d.t)}</h2><div class="slide" aria-live="polite"><h3>${T(x.t)}</h3><ul>${x.p.map(p=>`<li>${T(p)}</li>`).join("")}</ul></div><div class="deck"><button data-deck="${i}" data-step="-1" ${n===0?"disabled":""}>${T(UI.prev)}</button><span>${n+1} / ${d.s.length}</span><button data-deck="${i}" data-step="1" ${n===d.s.length-1?"disabled":""}>${T(UI.next)}</button></div></article>`}).join("")}
 function cases(){return CASES.map((c,i)=>`<article><h2>${i+1}. ${T(c.t)}</h2><p>${T(c.q)}</p><details><summary>${T(UI.solution)}</summary><p>${T(c.s)}</p></details></article>`).join("")}
 function qa(){return QA.map(([q,a],i)=>`<article><h2>${i+1}. ${T(q)}</h2><details><summary>${T(UI.answer)}</summary><p>${T(a)}</p></details></article>`).join("")}
 function news(){return NEWS.map(n=>`<article><span class="art">${n.d}</span><h2>${T(n.t)}</h2><p>${T(n.x)}</p><a href="${n.u}" target="_blank" rel="noopener">${T(UI.source)}: ${n.s}</a></article>`).join("")}
@@ -56,6 +61,7 @@ function tests(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.lang){lang=b.dataset.lang;store.set("lang",lang);render()}
+  else if(b.dataset.deck){at[b.dataset.deck]=(at[b.dataset.deck]||0)+ +b.dataset.step;render()}
   else if(b.dataset.tab){tab=b.dataset.tab;render()}
   else if(b.id==="check"){checked=true;render();document.querySelector(".result").scrollIntoView({block:"nearest"})}
   else if(b.id==="again"){checked=false;picks={};render();scrollTo(0,0)}});
