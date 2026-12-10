@@ -3,13 +3,14 @@ title:["Soliq auditi: malaka oşiriş","Налоговый аудит: повы�
 lead:["Mavzularni örganing, keyslarni yeçing, özingizni sinang va suhbatga tayyorlaning.","Изучайте темы, решайте кейсы, проверяйте себя и готовьтесь к собеседованию.","Study the topics, work through cases, test yourself and prepare for interviews."],
 topics:["Mavzular","Темы","Topics"],cases:["Keyslar","Кейсы","Cases"],tests:["Testlar","Тесты","Tests"],qa:["Suhbat savollari","Вопросы собеседования","Interview questions"],
 art:["Modda","Статья","Art."],solution:["Yeçimni köriş","Показать решение","Show solution"],answer:["Namunaviy javob","Примерный ответ","Model answer"],
+news:["Yangiliklar","Новости","News"],source:["Manba","Источник","Source"],
 studied:["Örgandim","Изучено","Studied"],check:["Natijani tekşiriş","Проверить результат","Check result"],again:["Qaytadan","Заново","Restart"],
 score:["Natija","Результат","Score"],left:["Javobsiz savollar","Вопросов без ответа","Unanswered"],search:["Mavzularni qidiriş","Поиск по темам","Search topics"],
 note:["Soliq kodeksining lex.uz saytidagi 2026-yil avgust holati asosida. Qonunçilik özgarib turadi: amaliy işda rasmiy matnni tekşiring. Keyslardagi raqam va sanalar örganiş uçun tuzilgan.","По редакции Налогового кодекса на lex.uz (август 2026 г.). Законодательство меняется: в работе сверяйтесь с официальным текстом. Цифры и даты в кейсах учебные.","Based on the Tax Code as published on lex.uz (August 2026). The law changes, so check the official text before relying on it. Figures and dates in the cases are for practice."]
 };
 const LANGS=[["uz","Özbekça"],["uzc","Ўзбекча"],["ru","Русский"],["en","English"]];
 function cyr(s){
-  const words={"lex":"lex","uz":"uz","litsenziya":"лицензия","litsenziyani":"лицензияни","sanksiya":"санкция","sanksiyani":"санкцияни","aprel":"апрел","aprelda":"апрелда","mart":"март","qoʻmita":"қўмита"};
+  const words={"ytt":"ятт","lex":"lex","uz":"uz","litsenziya":"лицензия","litsenziyani":"лицензияни","sanksiya":"санкция","sanksiyani":"санкцияни","aprel":"апрел","aprelda":"апрелда","mart":"март","qoʻmita":"қўмита"};
   return s.replace(/[A-Za-zÇçĞğÖöŞş’]+/g,w=>{
     const low=w.toLowerCase();
     if(low==="mçj")return "МЧЖ";
@@ -36,8 +37,8 @@ function render(){
   document.title=T(UI.title);
   el("title").textContent=T(UI.title);el("lead").textContent=T(UI.lead);el("note").textContent=T(UI.note);
   el("langs").innerHTML=LANGS.map(([k,n])=>`<button data-lang="${k}" aria-pressed="${k===lang}">${n}</button>`).join("");
-  el("tabs").innerHTML=["topics","cases","tests","qa"].map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${T(UI[k])}</button>`).join("");
-  el("main").innerHTML={topics,cases,tests,qa}[tab]();
+  el("tabs").innerHTML=["topics","cases","tests","qa","news"].map(k=>`<button data-tab="${k}" aria-pressed="${k===tab}">${T(UI[k])}</button>`).join("");
+  el("main").innerHTML={topics,cases,tests,qa,news}[tab]();
   if(tab==="topics"){const s=el("search");s.oninput=()=>{query=s.value;el("list").innerHTML=topicList()}}
 }
 function topics(){return `<div class="bar"><input id="search" type="search" placeholder="${T(UI.search)}" value="${esc(query)}"><span>${done.length}/${TOPICS.length}</span></div><div id="list">${topicList()}</div>`}
@@ -45,6 +46,7 @@ function topicList(){const q=query.toLowerCase();return TOPICS.map((x,i)=>{const
   return `<article><header><h2>${T(x.t)}</h2><span class="art">${T(UI.art)} ${x.a}</span></header><ul>${body.map(p=>`<li>${p}</li>`).join("")}</ul><label><input type="checkbox" data-done="${i}" ${done.includes(i)?"checked":""}> ${T(UI.studied)}</label></article>`}).join("")}
 function cases(){return CASES.map((c,i)=>`<article><h2>${i+1}. ${T(c.t)}</h2><p>${T(c.q)}</p><details><summary>${T(UI.solution)}</summary><p>${T(c.s)}</p></details></article>`).join("")}
 function qa(){return QA.map(([q,a],i)=>`<article><h2>${i+1}. ${T(q)}</h2><details><summary>${T(UI.answer)}</summary><p>${T(a)}</p></details></article>`).join("")}
+function news(){return NEWS.map(n=>`<article><span class="art">${n.d}</span><h2>${T(n.t)}</h2><p>${T(n.x)}</p><a href="${n.u}" target="_blank" rel="noopener">${T(UI.source)}: ${n.s}</a></article>`).join("")}
 function tests(){
   const right=TESTS.filter((_,i)=>picks[i]===0).length;
   return TESTS.map(([q,opts,art],i)=>`<fieldset><legend>${i+1}. ${T(q)}</legend>${order[i].map(o=>{
