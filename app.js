@@ -1,5 +1,5 @@
 const UI={
-title:["Soliq auditi: malaka oşiriş","Налоговый аудит: повышение квалификации","Tax audit: professional training"],
+title:["Daromad va iş haqi fondiga solinadigan soliqlar","Налоги на доходы и фонд оплаты труда","Taxes on income and payroll"],
 lead:["Mavzularni örganing, keyslarni yeçing, özingizni sinang va suhbatga tayyorlaning.","Изучайте темы, решайте кейсы, проверяйте себя и готовьтесь к собеседованию.","Study the topics, work through cases, test yourself and prepare for interviews."],
 topics:["Mavzular","Темы","Topics"],cases:["Keyslar","Кейсы","Cases"],tests:["Testlar","Тесты","Tests"],qa:["Suhbat savollari","Вопросы собеседования","Interview questions"],
 art:["Modda","Статья","Art."],solution:["Yeçimni köriş","Показать решение","Show solution"],answer:["Namunaviy javob","Примерный ответ","Model answer"],
